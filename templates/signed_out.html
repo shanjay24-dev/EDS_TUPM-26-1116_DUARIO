@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Signed out | {{ topic_id }} Tool Wear Analytics{% endblock %}
+{% block nav %}{% endblock %}
+{% block page %}
+<div class="auth">
+  <aside class="auth-aside">
+    <a class="back" href="{{ url_for('home') }}">{{ topic_id }} Tool Wear Analytics</a>
+    {% set css_class = 'stop' %}{% include "_cutter.html" %}
+    <div class="wear-gauge reset" aria-hidden="true">
+      <div class="track"><div class="fill"></div></div>
+      <small>Spindle stopped</small>
+    </div>
+    <h2>Spindle stopped.</h2>
+    <p>Your session has ended.</p>
+  </aside>
+  <main class="auth-panel">
+    <div class="auth-card">
+      <h1>You are signed out</h1>
+      <p>The research dashboard is locked. Sign in again to see the results.</p>
+      <a class="btn" href="{{ url_for('login') }}">Sign in again</a>
+      <p class="switch"><a href="{{ url_for('home') }}">Back to home</a></p>
+    </div>
+  </main>
+</div>
+{% endblock %}

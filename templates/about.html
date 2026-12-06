@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Methodology | {{ topic_id }} Tool Wear Analytics{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Methodology</h1>
+<p class="muted">How the data was prepared, how the application works, and where its limits are.</p></div>
+
+<section class="block">
+  <h2>Dataset source</h2>
+  <p>{{ dataset_name }}, published through the UCI Machine Learning Repository (also on Kaggle). It contains 10,000 rows of simulated milling-machine operations. <strong>The data is synthetic</strong>, so it demonstrates the analysis method and does not measure a real machine.</p>
+  <p>Variables used: tool wear (min), torque (Nm), rotational speed (rpm), product Type (L, M, H), and Machine failure (0 or 1). License: check the dataset page and state it in the README and paper.</p>
+  <p>Approved subset for this project: <strong>{{ unique_filter }}</strong>.</p>
+</section>
+
+<section class="block">
+  <h2>Processing steps</h2>
+  <ol class="steps">
+    <li><strong>Load:</strong> read the CSV and check that every required column exists.</li>
+    <li><strong>Standardize:</strong> convert numeric fields and count any conversion failures.</li>
+    <li><strong>Filter:</strong> keep only the approved subset.</li>
+    <li><strong>Clean:</strong> drop rows with missing required values and exact duplicates; flag and exclude physically invalid values (negative wear, zero or negative torque or speed), and count them.</li>
+    <li><strong>Analyze:</strong> count, mean, median, standard deviation, variance, skewness, range, IQR, IQR-rule outliers, Pearson correlation, and a failure vs no-failure comparison, all with NumPy.</li>
+    <li><strong>Visualize:</strong> build three static graphs and two animations from the same cleaned data.</li>
+    <li><strong>Present:</strong> show everything on protected pages.</li>
+    <li><strong>Export:</strong> save the cleaned data, results, graphs, and animations in the outputs folder.</li>
+  </ol>
+</section>
+
+<section class="block">
+  <h2>Calculation conventions</h2>
+  <p>Variance and standard deviation are sample statistics (NumPy <code>ddof=1</code>). Variance is in squared units. Skewness is the Fisher-Pearson coefficient computed from population moments. Outliers follow the 1.5 &times; IQR rule. Correlation is Pearson and is not computed for a constant variable.</p>
+</section>
+
+<section class="block">
+  <h2>Application features</h2>
+  <p>Account registration and sign-in with hashed passwords, CSRF protection, protected routes, a Run Analysis button that regenerates every result, protected downloads, and a sign-out that ends the session before the confirmation page appears. The authentication base comes from Laboratory Activity 10.</p>
+</section>
+
+<section class="block">
+  <h2>Limitations</h2>
+  <div class="note">
+    <p>The dataset is synthetic. Rows are not timestamps, so the animations are cumulative or grouped, not chronological. Correlation and group differences show association, not cause. A statistical outlier is not automatically a fault. Failures are rare, so the failure group is small compared with the no-failure group.</p>
+  </div>
+  <p>The IEEE paper reports the same subset, definitions, and results shown on the dashboard.</p>
+</section>
+{% endblock %}

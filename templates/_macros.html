@@ -1,0 +1,18 @@
+{% macro show_flashes() %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}" role="status">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+{% endmacro %}
+
+{% macro field(f, hint=None, autocomplete=None) %}
+  <div class="field">
+    {{ f.label }}
+    {{ f(autocomplete=autocomplete or 'off', **{'aria-describedby': f.id ~ '-msg'}) }}
+    <div id="{{ f.id }}-msg">
+      {% if hint %}<div class="hint">{{ hint }}</div>{% endif %}
+      {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+    </div>
+  </div>
+{% endmacro %}

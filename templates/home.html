@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Home | {{ topic_id }} Tool Wear Analytics{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="topic-tag">{{ topic_id }} &middot; Pillar 6 AI and Predictive Maintenance</span>
+    <h1>{{ project_title }}</h1>
+    <p>When a cutting tool wears down, torque and spindle speed change and parts can start to fail. This application analyzes {{ dataset_name }} to show how tool wear, torque, and rotational speed behave, and how failed operations differ from normal ones.</p>
+    <div class="btn-row">
+      {% if current_user.is_authenticated %}
+        <a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('login') }}">Sign in</a>
+        <a class="btn secondary" href="{{ url_for('register') }}">Create account</a>
+      {% endif %}
+    </div>
+  </div>
+  {% set css_class = 'still' %}{% include "_cutter.html" %}
+</section>
+
+<section class="facts">
+  <div>
+    <h3>The engineering problem</h3>
+    <p>Machine tools lose material from their cutting edge as they work. Maintenance teams want to know how wear relates to the loads on the machine, so they can plan tool changes before failures happen.</p>
+  </div>
+  <div>
+    <h3>What the application does</h3>
+    <p>It loads the dataset, applies an approved filter, cleans the data, computes statistics, and shows three graphs and two playable animations on a protected dashboard.</p>
+  </div>
+  <div>
+    <h3>Topic {{ topic_id }}: {{ topic_name }}</h3>
+    <p>The study compares tool wear with operating settings and recorded failures. The dataset is synthetic, so findings describe this sample and not a real factory.</p>
+  </div>
+</section>
+{% endblock %}

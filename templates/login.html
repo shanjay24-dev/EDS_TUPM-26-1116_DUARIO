@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import show_flashes, field %}
+{% block title %}Sign in | {{ topic_id }} Tool Wear Analytics{% endblock %}
+{% block nav %}{% endblock %}
+{% block page %}
+<div class="auth">
+  <aside class="auth-aside">
+    <a class="back" href="{{ url_for('home') }}">{{ topic_id }} Tool Wear Analytics</a>
+    {% set css_class = '' %}{% include "_cutter.html" %}
+    <div class="wear-gauge" aria-hidden="true">
+      <div class="track"><div class="fill"></div></div>
+      <small>Tool wear grows with every cut (illustration)</small>
+    </div>
+    <h2>Check how the cutter is wearing.</h2>
+    <p>Sign in to open the tool wear dashboard.</p>
+  </aside>
+  <main class="auth-panel">
+    <div class="auth-card">
+      {{ show_flashes() }}
+      <h1>Sign in</h1>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ field(form.email, autocomplete='email') }}
+        {{ field(form.password, autocomplete='current-password') }}
+        {{ form.submit(class='btn') }}
+      </form>
+      <p class="switch">No account yet? <a href="{{ url_for('register') }}">Create one</a></p>
+    </div>
+  </main>
+</div>
+{% endblock %}

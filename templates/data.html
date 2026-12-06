@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Data | {{ topic_id }} Tool Wear Analytics{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dataset and analysis view</h1>
+  <p>Cleaned data, the approved filter, and the comparison groups used on the dashboard.</p>
+</div>
+
+<section class="block">
+  <h2>Approved filter</h2>
+  <p><strong>{{ cleaning.filter if ready else unique_filter }}</strong></p>
+  <p>The filter is applied at stage 3 of the pipeline, after numeric conversion and before cleaning.</p>
+</section>
+
+{% if not ready %}
+<div class="empty">
+  <h2>No results yet</h2>
+  <p>Run the analysis from the <a href="{{ url_for('dashboard') }}">dashboard</a> to create the cleaned data.</p>
+</div>
+{% else %}
+<section class="block">
+  <h2>Cleaning summary</h2>
+  <p>{{ interp.cleaning }}</p>
+  <div class="table-scroll">
+  <table>
+    <caption>Values that could not be converted to numbers, by column</caption>
+    <thead><tr><th>Column</th><th class="num">Conversion failures</th></tr></thead>
+    <tbody>
+    {% for col, n in cleaning.conversion_failures.items() %}
+      <tr><th scope="row">{{ col }}</th><td class="num">{{ n }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Comparison groups</h2>
+  <div class="table-scroll">
+  <table>
+    <caption>Group sizes after cleaning</caption>
+    <thead><tr><th>Group</th><th class="num">Observations</th></tr></thead>
+    <tbody>
+    {% for group, vars in results.group_comparison.items() %}
+      <tr><th scope="row">{{ group }}</th><td class="num">{{ vars.count if vars.note else vars['Torque [Nm]'].count }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p>{{ interp.groups }}</p>
+</section>
+
+<section class="block">
+  <h2>Cleaned data preview</h2>
+  {% if preview_html %}
+    <div class="table-scroll">{{ preview_html|safe }}</div>
+    <p class="muted">First 15 rows of {{ cleaning.final_row_count }}.</p>
+    <a class="btn secondary" href="{{ url_for('download_cleaned') }}">Download cleaned CSV</a>
+  {% else %}
+    <div class="empty">The cleaned data file is missing. Run the analysis again.</div>
+  {% endif %}
+</section>
+
+<section class="block">
+  <h2>Saved results</h2>
+  <p><a href="{{ url_for('output_file', folder='tables', filename='statistics.json', download=1) }}">statistics.json</a> &middot;
+     <a href="{{ url_for('output_file', folder='tables', filename='cleaning_summary.json', download=1) }}">cleaning_summary.json</a></p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% from "_macros.html" import show_flashes %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ topic_id }} Tool Wear Analytics{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/research.css') }}">
+</head>
+<body>
+{% block nav %}
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="" onerror="this.style.display='none'">
+      {{ topic_id }} Tool Wear Analytics
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
+      <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>Methodology</a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+        <a href="{{ url_for('data_view') }}" {% if request.endpoint == 'data_view' %}aria-current="page"{% endif %}>Data</a>
+        <form method="post" action="{{ url_for('logout') }}" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="linklike" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Sign in</a>
+        <a href="{{ url_for('register') }}">Sign up</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+{% endblock %}
+{% block page %}
+<main>
+  <div class="wrap">
+    {{ show_flashes() }}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+<footer>
+  <div class="wrap">Computer Programming 1 Final Project &middot; TUP Manila &middot; DUARIO, Shanjay V. &middot; BSECE-1C</div>
+</footer>
+{% endblock %}
+</body>
+</html>

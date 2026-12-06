@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Research dashboard | {{ topic_id }} Tool Wear Analytics{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Research dashboard</h1>
+  <p>{{ project_title }}</p>
+  <dl class="meta">
+    <div><dt>Topic ID</dt><dd>{{ topic_id }} &ndash; {{ topic_name }}</dd></div>
+    <div><dt>Dataset source</dt><dd>{{ dataset_name }}</dd></div>
+    <div><dt>Selected subset</dt><dd>{{ cleaning.filter if ready else 'Not run yet' }}</dd></div>
+    <div><dt>Observations analyzed</dt><dd>{{ cleaning.final_row_count if ready else '-' }}</dd></div>
+  </dl>
+  <div class="run-bar">
+    <form method="post" action="{{ url_for('run_analysis') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn" type="submit">Run analysis</button>
+    </form>
+    {% if run_info %}
+      <span class="muted">Last run {{ run_info.generated_at }} &middot; {{ run_info.seconds }} s for {{ run_info.rows_analyzed }} observations</span>
+    {% endif %}
+  </div>
+</div>
+
+{% if not ready %}
+<div class="empty">
+  <h2>No results yet</h2>
+  <p>Select <strong>Run analysis</strong> to load the dataset, apply the filter, clean it, and generate the statistics, graphs, and animations.</p>
+</div>
+{% else %}
+
+<section class="block">
+  <h2>Cleaning summary</h2>
+  <div class="table-scroll">
+  <table>
+    <caption>Row count trace from the original dataset to the analyzed subset</caption>
+    <tbody>
+      <tr><th scope="row">Rows in original dataset</th><td class="num">{{ cleaning.rows_in_original_dataset }}</td></tr>
+      <tr><th scope="row">Rows after filter ({{ cleaning.filter }})</th><td class="num">{{ cleaning.rows_after_filter }}</td></tr>
+      <tr><th scope="row">Removed: missing required values</th><td class="num">{{ cleaning.rows_removed_missing }}</td></tr>
+      <tr><th scope="row">Removed: duplicate records</th><td class="num">{{ cleaning.rows_removed_duplicates }}</td></tr>
+      <tr><th scope="row">Excluded: invalid values flagged</th><td class="num">{{ cleaning.invalid_values_flagged }}</td></tr>
+      <tr><th scope="row">Final row count</th><td class="num"><strong>{{ cleaning.final_row_count }}</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>{{ interp.cleaning }}</p>
+  <p><a href="{{ url_for('data_view') }}">See the cleaned data preview</a></p>
+</section>
+
+<section class="block">
+  <h2>Descriptive statistics</h2>
+  <div class="table-scroll">
+  <table>
+    <caption>Sample statistics (n = {{ cleaning.final_row_count }}; variance in squared units)</caption>
+    <thead><tr><th>Variable</th><th class="num">Mean</th><th class="num">Median</th><th class="num">Std dev</th><th class="num">Variance</th><th class="num">Skewness</th><th class="num">Range</th><th class="num">IQR</th><th class="num">IQR outliers</th></tr></thead>
+    <tbody>
+    {% for name, d in results.descriptive.items() %}
+      <tr><th scope="row">{{ name }}</th>
+        <td class="num">{{ '%.2f'|format(d.mean) }}</td><td class="num">{{ '%.2f'|format(d.median) }}</td>
+        <td class="num">{{ '%.2f'|format(d.std) }}</td><td class="num">{{ '%.2f'|format(d.variance) }}</td>
+        <td class="num">{{ '%.2f'|format(d.skewness) if d.skewness is not none else 'n/a' }}</td>
+        <td class="num">{{ '%.2f'|format(d.range) }}</td><td class="num">{{ '%.2f'|format(d.iqr) }}</td>
+        <td class="num">{{ d.outliers_flagged }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% for name, text in interp.descriptive.items() %}
+    <p><strong>{{ name }}.</strong> {{ text }}</p>
+  {% endfor %}
+</section>
+
+<section class="block">
+  <h2>Correlation</h2>
+  <div class="table-scroll">
+  <table>
+    <caption>{{ results.correlation.method }}</caption>
+    <thead><tr><th>Variable pair</th><th class="num">r</th></tr></thead>
+    <tbody>
+    {% for pair, r in results.correlation.items() if pair != 'method' %}
+      <tr><th scope="row">{{ pair }}</th><td class="num">{{ '%.3f'|format(r) if r is not none else 'n/a' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% for pair, text in interp.correlation.items() %}<p><strong>{{ pair }}.</strong> {{ text }}</p>{% endfor %}
+</section>
+
+<section class="block">
+  <h2>Group comparison: failure vs no failure</h2>
+  <div class="table-scroll">
+  <table>
+    <caption>Comparison groups from the Machine failure column</caption>
+    <thead><tr><th>Group</th><th>Variable</th><th class="num">n</th><th class="num">Mean</th><th class="num">Median</th><th class="num">Std dev</th></tr></thead>
+    <tbody>
+    {% for group, vars in results.group_comparison.items() %}
+      {% if vars.note %}
+        <tr><th scope="row">{{ group }}</th><td colspan="5">n = {{ vars.count }}: {{ vars.note }}</td></tr>
+      {% else %}
+        {% for name, d in vars.items() %}
+        <tr><th scope="row">{{ group }}</th><td>{{ name }}</td><td class="num">{{ d.count }}</td>
+          <td class="num">{{ '%.2f'|format(d.mean) }}</td><td class="num">{{ '%.2f'|format(d.median) }}</td><td class="num">{{ '%.2f'|format(d.std) }}</td></tr>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p>{{ interp.groups }}</p>
+</section>
+
+<section class="block">
+  <h2>Static graphs</h2>
+  {% for g in graphs %}
+  <div class="finding">
+    <figure>
+      {% if g.exists %}
+        <img src="{{ url_for('output_file', folder='static', filename=g.file) }}" alt="Graph answering: {{ g.question }}">
+      {% else %}
+        <div class="empty">Graph file missing. Run the analysis again.</div>
+      {% endif %}
+      <figcaption>Graph {{ loop.index }}: {{ g.question }}</figcaption>
+    </figure>
+    <div class="reading">
+      <h3>What it shows</h3>
+      <p>{{ interp['graph' ~ loop.index] }}</p>
+      <a href="{{ url_for('output_file', folder='static', filename=g.file, download=1) }}">Download PNG</a>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="block">
+  <h2>Data animations</h2>
+  <p class="muted">Use Play and Pause under each animation. The slider jumps between frames.</p>
+  {% for a in animations %}
+  <h3>{{ a.title }}</h3>
+  {% if a.exists %}
+    <iframe class="anim-frame" title="{{ a.title }}" src="{{ url_for('output_file', folder='animations', filename=a.file) }}"></iframe>
+  {% else %}
+    <div class="empty">Animation file missing. Run the analysis again.</div>
+  {% endif %}
+  <p>{{ a.explain }}</p>
+  <p><a href="{{ url_for('output_file', folder='animations', filename=a.file, download=1) }}">Download HTML animation</a></p>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
