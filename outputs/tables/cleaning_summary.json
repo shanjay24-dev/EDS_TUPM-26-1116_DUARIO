@@ -1,0 +1,17 @@
+{
+  "rows_before_cleaning": 6000,
+  "rows_removed_missing": 0,
+  "rows_removed_duplicates": 0,
+  "invalid_values_flagged": 0,
+  "final_row_count": 6000,
+  "conversion_failures": {
+    "Rotational speed [rpm]": 0,
+    "Torque [Nm]": 0,
+    "Tool wear [min]": 0,
+    "Machine failure": 0
+  },
+  "rows_in_original_dataset": 10000,
+  "rows_after_filter": 6000,
+  "filter": "Product Type = L",
+  "filter_applied_at_stage": "3 (after standardizing, before cleaning)"
+}

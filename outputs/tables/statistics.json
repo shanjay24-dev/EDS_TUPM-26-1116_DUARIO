@@ -1,0 +1,150 @@
+{
+  "descriptive": {
+    "Tool wear [min]": {
+      "count": 6000,
+      "mean": 108.37883333333333,
+      "median": 109.0,
+      "std": 64.05823830667461,
+      "variance": 4103.457894954714,
+      "min": 0.0,
+      "max": 251.0,
+      "range": 251.0,
+      "iqr": 110.0,
+      "skewness": 0.02342378230445274,
+      "outlier_low_fence": -112.0,
+      "outlier_high_fence": 328.0,
+      "outliers_flagged": 0
+    },
+    "Torque [Nm]": {
+      "count": 6000,
+      "mean": 39.996599999999994,
+      "median": 40.0,
+      "std": 10.012335371094194,
+      "variance": 100.2468595832639,
+      "min": 3.8,
+      "max": 76.6,
+      "range": 72.8,
+      "iqr": 13.599999999999994,
+      "skewness": -0.003181055213800601,
+      "outlier_low_fence": 12.800000000000011,
+      "outlier_high_fence": 67.19999999999999,
+      "outliers_flagged": 43
+    },
+    "Rotational speed [rpm]": {
+      "count": 6000,
+      "mean": 1539.4691666666668,
+      "median": 1504.0,
+      "std": 180.42851804614003,
+      "variance": 32554.45012432628,
+      "min": 1181.0,
+      "max": 2886.0,
+      "range": 1705.0,
+      "iqr": 188.0,
+      "skewness": 2.0409133186163566,
+      "outlier_low_fence": 1142.0,
+      "outlier_high_fence": 1894.0,
+      "outliers_flagged": 258
+    }
+  },
+  "group_comparison": {
+    "No failure (0)": {
+      "Tool wear [min]": {
+        "count": 5765,
+        "mean": 106.72749349522984,
+        "median": 107.0,
+        "std": 63.151035169153296,
+        "variance": 3988.0532429356363,
+        "min": 0.0,
+        "max": 246.0,
+        "range": 246.0,
+        "iqr": 108.0,
+        "skewness": 0.03057974532431382,
+        "outlier_low_fence": -110.0,
+        "outlier_high_fence": 322.0,
+        "outliers_flagged": 0
+      },
+      "Torque [Nm]": {
+        "count": 5765,
+        "mean": 39.55682567215958,
+        "median": 39.7,
+        "std": 9.444617998874099,
+        "variance": 89.20080914465657,
+        "min": 12.6,
+        "max": 70.0,
+        "range": 57.4,
+        "iqr": 13.299999999999997,
+        "skewness": -0.056782640444109495,
+        "outlier_low_fence": 13.050000000000004,
+        "outlier_high_fence": 66.25,
+        "outliers_flagged": 6
+      },
+      "Rotational speed [rpm]": {
+        "count": 5765,
+        "mean": 1541.7951431049437,
+        "median": 1508.0,
+        "std": 167.5327881070159,
+        "variance": 28067.235090910293,
+        "min": 1192.0,
+        "max": 2695.0,
+        "range": 1503.0,
+        "iqr": 185.0,
+        "skewness": 1.5937502181437664,
+        "outlier_low_fence": 1152.5,
+        "outlier_high_fence": 1892.5,
+        "outliers_flagged": 240
+      }
+    },
+    "Failure (1)": {
+      "Tool wear [min]": {
+        "count": 235,
+        "mean": 148.88936170212767,
+        "median": 182.0,
+        "std": 72.44582778370365,
+        "variance": 5248.3979632660485,
+        "min": 0.0,
+        "max": 251.0,
+        "range": 251.0,
+        "iqr": 120.0,
+        "skewness": -0.6581019667052209,
+        "outlier_low_fence": -92.0,
+        "outlier_high_fence": 388.0,
+        "outliers_flagged": 0
+      },
+      "Torque [Nm]": {
+        "count": 235,
+        "mean": 50.785106382978725,
+        "median": 53.9,
+        "std": 15.846539414656382,
+        "variance": 251.11281142025825,
+        "min": 3.8,
+        "max": 76.6,
+        "range": 72.8,
+        "iqr": 14.399999999999999,
+        "skewness": -1.3576855277061226,
+        "outlier_low_fence": 25.000000000000004,
+        "outlier_high_fence": 82.6,
+        "outliers_flagged": 22
+      },
+      "Rotational speed [rpm]": {
+        "count": 235,
+        "mean": 1482.408510638298,
+        "median": 1362.0,
+        "std": 373.92737070150156,
+        "variance": 139821.67855973815,
+        "min": 1181.0,
+        "max": 2886.0,
+        "range": 1705.0,
+        "iqr": 88.5,
+        "skewness": 2.7221157395840985,
+        "outlier_low_fence": 1192.75,
+        "outlier_high_fence": 1546.75,
+        "outliers_flagged": 32
+      }
+    }
+  },
+  "correlation": {
+    "method": "Pearson (linear association only; not causation)",
+    "Torque [Nm] vs Rotational speed [rpm]": -0.873466747999676,
+    "Tool wear [min] vs Torque [Nm]": 0.010434502186317135
+  }
+}
