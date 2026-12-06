@@ -83,7 +83,7 @@ EDS_TUPM-26-1116_DUARIO/
 
 ## Setup (Windows PowerShell)
 
-Requires Python 3.10 or newer.
+Tested on Python 3.14.7.
 
 1. **Open the project folder** in a terminal.
 
