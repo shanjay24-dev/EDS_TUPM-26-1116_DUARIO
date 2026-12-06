@@ -160,4 +160,4 @@ python analysis/pipeline.py
 
 - Authentication, database and form foundation: Laboratory Activity 10 (Flask Authentication, Database Integration, and Protected Routes), TUP Manila.
 - Libraries: Flask, Flask-WTF, Flask-SQLAlchemy, Flask-Login, python-dotenv, NumPy, pandas, Matplotlib and Plotly.
-- AI assistance: parts of the code and documentation were drafted with Claude (Anthropic) and reviewed and tested by the author.
+  
