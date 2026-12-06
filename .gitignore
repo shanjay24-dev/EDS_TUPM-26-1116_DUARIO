@@ -1,0 +1,9 @@
+instance/
+static/uploads/
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.code-workspace
+.env
+*.db
