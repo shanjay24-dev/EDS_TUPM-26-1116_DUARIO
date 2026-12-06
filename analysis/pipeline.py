@@ -213,8 +213,10 @@ def make_static_plots(df, out_dir=OUT_STATIC):
 # Stage 6: Visualize - two Plotly animations (HTML with Play/Pause)
 # ----------------------------------------------------------------------------
 def _play_pause_menu():
+    """Play/Pause buttons placed side by side below the slider area (no overlap)."""
     return [{
-        "type": "buttons", "showactive": False, "x": 0.05, "y": -0.15,
+        "type": "buttons", "direction": "right", "showactive": False,
+        "x": 0, "xanchor": "left", "y": -0.25, "yanchor": "top",
         "buttons": [
             {"label": "Play", "method": "animate",
              "args": [None, {"frame": {"duration": 500, "redraw": True}, "fromcurrent": True}]},
@@ -222,6 +224,11 @@ def _play_pause_menu():
              "args": [[None], {"frame": {"duration": 0}, "mode": "immediate"}]},
         ],
     }]
+
+
+def _slider(steps):
+    """Slider to the right of the buttons, same row, with extra bottom space."""
+    return [{"x": 0.2, "len": 0.8, "y": -0.25, "yanchor": "top", "steps": steps}]
 
 
 def make_animations(df, out_dir=OUT_ANIM):
@@ -232,19 +239,27 @@ def make_animations(df, out_dir=OUT_ANIM):
     # Animation 1: cumulative observations (dataset row order - NOT time)
     d = df.reset_index(drop=True)
     steps = np.linspace(len(d) // 15, len(d), 15, dtype=int)
+
     def scatter(n):
+        """Two named traces (no failure / failure) so the legend explains the colors."""
         s = d.iloc[:n]
-        return go.Scatter(x=s[WEAR], y=s[TORQUE], mode="markers",
-                          marker=dict(size=4, opacity=0.6, color=s[FAIL], colorscale="Bluered"))
-    fig = go.Figure(data=[scatter(steps[0])],
-                    frames=[go.Frame(data=[scatter(n)], name=str(n)) for n in steps])
+        traces = []
+        for k, color, name in ((0, "blue", "No failure"), (1, "red", "Failure")):
+            t = s[s[FAIL] == k]
+            traces.append(go.Scatter(x=t[WEAR], y=t[TORQUE], mode="markers", name=name,
+                                     marker=dict(size=4, opacity=0.6, color=color)))
+        return traces
+
+    fig = go.Figure(data=scatter(steps[0]),
+                    frames=[go.Frame(data=scatter(n), name=str(n)) for n in steps])
     fig.update_layout(
         title="Cumulative reveal: Torque vs Tool Wear (frame = number of observations, in dataset row order)",
         xaxis=dict(title=WEAR, range=[d[WEAR].min(), d[WEAR].max()]),
         yaxis=dict(title=TORQUE, range=[d[TORQUE].min(), d[TORQUE].max()]),
+        height=640, margin=dict(b=200), showlegend=True,
         updatemenus=_play_pause_menu(),
-        sliders=[{"steps": [{"label": str(n), "method": "animate",
-                             "args": [[str(n)], {"mode": "immediate"}]} for n in steps]}])
+        sliders=_slider([{"label": str(n), "method": "animate",
+                          "args": [[str(n)], {"mode": "immediate"}]} for n in steps]))
     p = out_dir / "animation1_cumulative_torque_wear.html"
     fig.write_html(str(p), include_plotlyjs=True, full_html=True); paths.append(p)
 
@@ -264,9 +279,10 @@ def make_animations(df, out_dir=OUT_ANIM):
     fig.update_layout(
         title="Torque distribution by tool-wear range (frame = tool-wear bin, fixed y-scale)",
         xaxis=dict(title=TORQUE), yaxis=dict(title="Observations", range=[0, ymax]),
+        height=640, margin=dict(b=200),
         updatemenus=_play_pause_menu(),
-        sliders=[{"steps": [{"label": l, "method": "animate",
-                             "args": [[l], {"mode": "immediate"}]} for l in labels]}])
+        sliders=_slider([{"label": l, "method": "animate",
+                          "args": [[l], {"mode": "immediate"}]} for l in labels]))
     p = out_dir / "animation2_torque_by_wear_bin.html"
     fig.write_html(str(p), include_plotlyjs=True, full_html=True); paths.append(p)
 
