@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06 18:25:27",
-  "seconds": 0.469,
+  "generated_at": "2026-12-06 19:39:02",
+  "seconds": 0.452,
   "rows_analyzed": 6000,
   "scope": "run_pipeline(): load, standardize, filter, clean, analyze, 3 static graphs, 2 animation files, and export"
 }
